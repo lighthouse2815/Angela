@@ -3,9 +3,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP_DIR="$(cd "${SCRIPT_DIR}/..." && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/.../../.." && pwd)"
-APP_BIN="${APP_DIR}/dist/mac-arm64/airi.app/Contents/MacOS/airi"
+APP_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+REPO_ROOT="$(cd "${APP_DIR}/../.." && pwd)"
+APP_BIN="${APP_DIR}/dist/mac-arm64/Angela.app/Contents/MacOS/Angela"
 
 PORT="${PORT:-8787}"
 RUN_SECONDS="${RUN_SECONDS:-18}"
@@ -21,7 +21,7 @@ printf "mode\tlane\tstatus\treason\tsummary\n" > "${SUMMARY_TSV}"
 
 if [[ ! -x "${APP_BIN}" ]]; then
   echo "Packaged app not found: ${APP_BIN}"
-  echo "Build first: rm -rf apps/desktop/dist && pnpm -F @angela/desktop build:mac"
+  echo "Build first: pnpm -F @angela/desktop build:mac"
   exit 1
 fi
 
